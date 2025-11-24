@@ -3,8 +3,6 @@ const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 
-const adminRoutes = require("./src/routes/adminRoutes");
-
 const app = express();
 const port = process.env.PORT || 3001;
 
@@ -26,9 +24,11 @@ app.use(cookieParser());
 
 // import Routes
 const authRoutes = require("./src/routes/authRoutes");
+const loanRoutes = require("./src/routes/loanRoutes");
 
 // buat endpoint
 app.use("/api/auth", authRoutes);
+app.use("/api/loans", loanRoutes);
 
 // check health
 app.get("/api/health", (req, res) => {

@@ -1,16 +1,17 @@
 -- Seeder: Sample data for users and loans tables
 -- This script is idempotent and can be re-run safely.
 
--- Insert sample users
-INSERT INTO users (name, email, phone_number)
+-- Insert sample users (password: Secret123!)
+INSERT INTO users (name, email, phone_number, password)
 VALUES
-    ('Andri Mahendra', 'andri@hutangku.id', '081200000001'),
-    ('Sasha Dwika', 'sasha@hutangku.id', '081200000002'),
-    ('Gilang Perdana', 'gilang@hutangku.id', '081200000003'),
-    ('Rara Puspita', 'rara@hutangku.id', '081200000004')
+    ('Andri Mahendra', 'andri@hutangku.id', '081200000001', '$2b$10$CwTycUXWue0Thq9StjUM0uJ8F6kKIhxX3sI5Yucs5cjox96D65V6C'),
+    ('Sasha Dwika', 'sasha@hutangku.id', '081200000002', '$2b$10$CwTycUXWue0Thq9StjUM0uJ8F6kKIhxX3sI5Yucs5cjox96D65V6C'),
+    ('Gilang Perdana', 'gilang@hutangku.id', '081200000003', '$2b$10$CwTycUXWue0Thq9StjUM0uJ8F6kKIhxX3sI5Yucs5cjox96D65V6C'),
+    ('Rara Puspita', 'rara@hutangku.id', '081200000004', '$2b$10$CwTycUXWue0Thq9StjUM0uJ8F6kKIhxX3sI5Yucs5cjox96D65V6C')
 ON CONFLICT (email) DO UPDATE SET
     name = EXCLUDED.name,
     phone_number = EXCLUDED.phone_number,
+    password = EXCLUDED.password,
     updated_at = NOW();
 
 WITH loan_rows AS (

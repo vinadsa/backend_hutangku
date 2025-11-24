@@ -1,0 +1,9 @@
+ALTER TABLE users
+ADD COLUMN IF NOT EXISTS password VARCHAR(255);
+
+UPDATE users
+SET password = COALESCE(password, '$2b$10$CwTycUXWue0Thq9StjUM0uJ8F6kKIhxX3sI5Yucs5cjox96D65V6C')
+WHERE password IS NULL;
+
+ALTER TABLE users
+ALTER COLUMN password SET NOT NULL;

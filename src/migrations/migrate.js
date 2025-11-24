@@ -26,6 +26,7 @@ async function runMigration() {
     const migrationFiles = [
       "001_create_users_table.sql",
       "002_create_loans_table.sql",
+      "003_add_password_column.sql",
     ];
 
     // Run each migration file
